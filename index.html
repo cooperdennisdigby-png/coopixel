@@ -1,805 +1,160 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coopixel — Modern Homepage Rebuilds for Local Businesses</title>
-  <meta name="description" content="Your old homepage is costing you customers. Coopixel rebuilds outdated local business websites into clear, mobile-friendly homepages." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='0' y='0' width='18' height='18' rx='4' fill='%23A855F7'/%3E%3Crect x='22' y='0' width='18' height='18' rx='4' fill='%233B0764'/%3E%3Crect x='0' y='22' width='18' height='18' rx='4' fill='%233B0764'/%3E%3Crect x='22' y='22' width='18' height='18' rx='4' fill='%233B0764'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COOPixel | Homepage rebuilds for Hamilton small businesses</title>
+<meta name="description" content="Cooper Dennis rebuilds tired small-business homepages into fast, clear pages that work on every phone. Hamilton, Ontario.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%233B0764'%3E%3Crect x='2' y='2' width='17' height='17' rx='3'/%3E%3Crect x='21' y='2' width='17' height='17' rx='3'/%3E%3Crect x='40' y='2' width='17' height='17' rx='3'/%3E%3Crect x='2' y='21' width='17' height='17' rx='3'/%3E%3Crect x='2' y='40' width='17' height='17' rx='3'/%3E%3Crect x='21' y='40' width='17' height='17' rx='3'/%3E%3Crect x='40' y='40' width='17' height='17' rx='3'/%3E%3C/g%3E%3Crect x='44' y='25' width='10' height='10' rx='2' fill='%23A855F7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261206h">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-  <!-- Sticky Navigation -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Coopixel — Website Rebuilds, Hamilton, Ontario">
-        <svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="0" y="0" width="18" height="18" rx="4" fill="#A855F7"></rect>
-          <rect x="22" y="0" width="18" height="18" rx="4" fill="#3B0764"></rect>
-          <rect x="0" y="22" width="18" height="18" rx="4" fill="#3B0764"></rect>
-          <rect x="22" y="22" width="18" height="18" rx="4" fill="#3B0764"></rect>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-wordmark"><span class="word-coo">Coo</span><span class="word-pixel">pixel</span></span>
-          <span class="brand-tagline">WEBSITE REBUILDS • HAMILTON, ONTARIO</span>
-        </span>
-      </a>
+<div class="bar" id="bar"></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Coopixel home">
+    <svg width="32" height="32" viewBox="0 0 60 60" aria-hidden="true"><g fill="#3B0764"><rect x="2" y="2" width="17" height="17" rx="3"/><rect x="21" y="2" width="17" height="17" rx="3"/><rect x="40" y="2" width="17" height="17" rx="3"/><rect x="2" y="21" width="17" height="17" rx="3"/><rect x="2" y="40" width="17" height="17" rx="3"/><rect x="21" y="40" width="17" height="17" rx="3"/><rect x="40" y="40" width="17" height="17" rx="3"/></g><rect x="44" y="25" width="10" height="10" rx="2" fill="#A855F7"/></svg>
+    COOPixel</a>
+  <nav class="links" aria-label="Sections"><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#about">About</a><a href="#questions">Questions</a></nav>
+  <a class="btn btn-o" href="#contact">Start a rebuild<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+</div></header>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#examples" class="nav-link">Examples</a>
-        <a href="#what-you-get" class="nav-link">What you get</a>
-        <a href="#how-it-works" class="nav-link">How it works</a>
-        <a href="#about" class="nav-link">About</a>
-      </nav>
+<main id="top">
+<!-- INTRO: homepage with the 3D logo; scrolling flies you into it -->
+<section class="intro" id="intro">
+  <div class="sticky" id="introStick">
+    <canvas id="gl" aria-label="The Coopixel logo in 3D with small pixels floating behind it. Move your mouse to play with it; click a square to spin it."></canvas>
+    <div class="veil" id="veil"></div>
+    <svg class="fallback" viewBox="0 0 60 60" aria-hidden="true"><g fill="#3B0764"><rect x="2" y="2" width="17" height="17" rx="4"/><rect x="21" y="2" width="17" height="17" rx="4"/><rect x="40" y="2" width="17" height="17" rx="4"/><rect x="2" y="21" width="17" height="17" rx="4"/><rect x="2" y="40" width="17" height="17" rx="4"/><rect x="21" y="40" width="17" height="17" rx="4"/><rect x="40" y="40" width="17" height="17" rx="4"/></g><rect x="44" y="25" width="10" height="10" rx="3" fill="#A855F7"/></svg>
+    <div class="copy" id="copy">
+      <p class="hlbl fade" style="animation-delay:.05s">COOPixel · Hamilton, Ontario</p>
+      <h1 aria-label="First impressions start on your homepage."><span class="w" style="animation-delay:0.1s">First</span> <span class="w" style="animation-delay:0.17s">impressions</span> <span class="w" style="animation-delay:0.24s">start</span> <em><span class="w" style="animation-delay:0.34s">on</span> <span class="w" style="animation-delay:0.4s">your</span> <span class="w" style="animation-delay:0.46s">homepage.</span></em></h1>
+      <p class="lead fade" style="animation-delay:.6s">I take tired small-business homepages and rebuild them into fast, clear pages that look good and work well on every phone.</p>
+      <div class="acts fade" style="animation-delay:.72s"><a class="btn btn-o" href="#contact">Start your rebuild<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="b-alt" href="#examples">See before and afters</a></div>
+      <p class="who fade" style="animation-delay:.85s"><i>CD</i><span><b>Cooper Dennis</b> — you&rsquo;ll work with me directly, start to finish</span></p>
+    </div>
+    <div class="wash" id="wash"></div>
+    <div class="inside" id="inside">
+      <h2 aria-label="Your homepage is your front door."><span class="iw">Your</span> <span class="iw">homepage</span> <span class="iw">is</span> <span class="iw">your</span><br><em><span class="iw">front</span> <span class="iw">door</span></em><i class="sq" aria-hidden="true"></i></h2>
+      <p class="isub">It&rsquo;s the first thing people see before they call, book or walk in. Here&rsquo;s what a rebuild changes.</p>
+    </div>
+    <div class="cue" id="hint">
+      <button type="button" class="cu1" aria-label="Scroll down to step inside"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cueR" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cueR" textLength="234" lengthAdjust="spacing">SCROLL DOWN &#183; STEP INSIDE &#183; </textPath></text></svg><span class="core"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></button>
+      <button type="button" class="cu2" aria-label="Scroll down to step inside"><span class="ms"><i></i></span>Scroll down to step inside<span class="ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></button>
+      <button type="button" class="cu3" aria-label="Scroll down"><span class="lb">Scroll</span><span class="tr"><i></i></span></button>
+      <button type="button" class="cu4" aria-label="Scroll down to begin"><span class="lb">Scroll to begin</span><span class="cv"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l8 8 8-8"/></svg><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l8 8 8-8"/></svg><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l8 8 8-8"/></svg></span></button>
+    </div>
+  </div>
+</section>
 
-      <div class="header-actions">
-        <a href="#review-form" class="btn btn-primary btn-sm header-cta">Get a free homepage review</a>
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path><path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path><path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-        </button>
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+<!-- REBUILD: the screen holds while an old homepage is rebuilt -->
+<section class="scene" id="scene" aria-label="Watch an old homepage get rebuilt">
+  <div class="sticky">
+    <div class="rig" id="rig">
+      <div class="desk" id="desk">
+        <div class="chrome"><i></i><i></i><i></i><span>Dundurn Bistro &amp; Café · Demo</span></div>
+        <div class="screen" data-w="960"><div class="site"><div class="layer old" id="oldS"></div><div class="layer new" id="newS"></div></div><div class="scan" id="scan"></div></div>
+      </div>
+      <div class="phone" id="phone"><div class="screen" data-w="390"><div class="site" id="phoneS"></div></div></div>
+      <div class="tag" style="left:4%;top:76%"><b>✕</b>Menu is a 4.2 MB PDF</div>
+      <div class="tag" style="left:62%;top:34%"><b>✕</b>No way to book a table</div>
+      <div class="tag" style="left:30%;top:4%"><b>✕</b>Tiny text, slow on phones</div>
+    </div>
+    <div class="caps">
+      <div class="cap"><h3>This is the homepage your customers see first.</h3><p>A demo of a typical outdated small-business site.</p></div>
+      <div class="cap"><h3>And this is why they leave.</h3><p>Hard to read, hard to use, nothing easy to tap on a phone.</p></div>
+      <div class="cap"><h3>So I rebuild it, piece by piece.</h3><p>Same business, same story, a homepage that finally works.</p></div>
+      <div class="cap"><h3>Fast and clear on every screen.</h3><a class="btn btn-o" href="#contact">Start your rebuild<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- EXAMPLES: one 3D presentation; each demo turns to face you and rebuilds as it arrives -->
+<section class="ex2" id="examples">
+  <div class="wide">
+    <div class="ex2-head"><h2>See what a rebuild looks like</h2><p>Demo redesigns, not real businesses. Pick a business to see its old website and its rebuild.</p></div>
+    <div class="ex2-pills" id="ex2p" role="group" aria-label="Choose an example"></div>
+    <div class="ex2-stage" id="ex2s"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: held while the steps slide past -->
+<section class="how" id="how" aria-label="How it works">
+  <div class="sticky">
+    <div class="head wrap"><h2>How it works</h2><p>A simple process, start to finish.</p></div>
+    <div class="track" id="track">
+      <article class="card"><div class="num">1</div><h3>Send the short form</h3><p>Tell me your name, business, email, and what you want changed — and your website, if you have one.</p></article>
+      <article class="card"><div class="num">2</div><h3>We go over the details</h3><p>I reply with either a second, more detailed form or a 10 to 15 minute call, whichever suits you.</p></article>
+      <article class="card"><div class="num">3</div><h3>Quote and deposit</h3><p>You get a clear, fixed quote. Once the deposit is in, I start building your preview.</p></article>
+      <article class="card"><div class="num">4</div><h3>Preview, rebuild, go live</h3><p>You review the preview, I finish the rebuild, and your new homepage goes live.</p></article>
+      <article class="card inc"><h3 style="margin-top:0">Every rebuild includes</h3><ul><li>Homepage redesign</li><li>Faster loading</li><li>Mobile-friendly layout</li><li>Clear contact buttons</li><li>Set up so Google can find it</li></ul></article>
+    </div>
+    <div class="rail"><i id="rail"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wide ab3">
+    <div class="photo rise" id="photo"><img class="me" src="assets/cooper-dennis.jpg" alt="Cooper Dennis" width="800" height="1000" loading="lazy" decoding="async"><div class="px"></div></div>
+    <div class="ab-mid rise">
+      <h2>About Cooper</h2>
+      <p class="fillt rise" id="fill">Hi, I&rsquo;m Cooper Dennis, based in Hamilton, Ontario. I&rsquo;m one person, not an agency — you talk to me directly, and I rebuild your homepage myself, so it looks modern, loads fast and works well on phones.</p>
+    </div>
+    <div class="ab-side rise"><h3>Good to know</h3><div class="facts"><span>Hamilton, Ontario</span><span>One person, start to finish</span><span>Homepages only</span></div><p class="ab-reach"><a href="mailto:coopixel@outlook.com">coopixel@outlook.com</a><br><a href="tel:+12895563676">289-556-3676</a></p></div>
+  </div>
+</section>
+
+<section class="sec lav" id="contact-sec">
+  <div class="wide qf">
+    <div class="box qbox rise" id="questions">
+      <h2>Questions</h2><p class="sub2">Pick a question to see the answer.</p>
+      <div class="qtabs" role="tablist" aria-label="Questions" id="qtabs"></div>
+      <div class="qpanel" role="tabpanel" id="qpanel" aria-live="polite"></div>
+      <div class="qask">
+        <div class="qask-top"><span class="av">CD</span><div><strong>Still have a question?</strong><span>Ask me directly. You&rsquo;ll talk to me, not a call centre.</span></div></div>
+        <div class="qask-btns"><a class="qa-b" href="mailto:coopixel@outlook.com"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v10H3z M3 5l7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>coopixel@outlook.com</a><a class="qa-b" href="tel:+12895563676"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l3 3-2 2a10 10 0 0 0 5 5l2-2 3 3-2 3C9 17 3 11 3 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>289-556-3676</a></div>
       </div>
     </div>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#examples" class="mobile-nav-link">Examples</a>
-        <a href="#what-you-get" class="mobile-nav-link">What you get</a>
-        <a href="#how-it-works" class="mobile-nav-link">How it works</a>
-        <a href="#about" class="mobile-nav-link">About</a>
-        <a href="#review-form" class="btn btn-primary btn-block">Get a free homepage review →</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="container hero-inner">
-        <div class="eyebrow-pill">
-          <span class="pill-dot" aria-hidden="true"></span>
-          <span>Local Small Business Website Rebuilds</span>
+    <div class="box fbox form rise" id="contact">
+      <h2>Tell me what you want changed</h2>
+      <p class="sub">Fill in a few quick boxes and press Send. That&rsquo;s it.</p>
+      <ol class="next nx3">
+        <li><b>1</b><span><strong>You send this form</strong>Tell me about your business and homepage.</span></li>
+        <li><b>2</b><span><strong>I reply by email</strong>With a second form, or a short call.</span></li>
+        <li><b>3</b><span><strong>We agree on the plan</strong>A clear quote before any work starts.</span></li>
+      </ol>
+      <form id="f" novalidate>
+        <div class="row">
+          <div class="fd"><label for="f-name">Your name</label><div class="in"><input id="f-name" name="name" autocomplete="name" placeholder="e.g. Sam Patel" required><i class="tk"></i></div><p class="er">Please add your name.</p></div>
+          <div class="fd"><label for="f-biz">Business name</label><div class="in"><input id="f-biz" name="business" autocomplete="organization" placeholder="e.g. Sam&rsquo;s Bakery" required><i class="tk"></i></div><p class="er">Please add your business name.</p></div>
         </div>
-
-        <h1 class="hero-title">
-          Your old homepage is <span class="hero-accent nowrap">costing you</span><br />
-          <span class="hero-accent underline-wrap">customers.<svg class="hero-underline" viewBox="0 0 280 14" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C38 3.5 74 12.5 110 7.5C146 2.5 182 11.5 218 6.5C242 3.2 262 6.8 277 8.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>
-        </h1>
-
-        <p class="hero-lead">
-          When someone searches for your business, a slow, cluttered, or outdated homepage makes them hit the back button and call a competitor instead.
-        </p>
-        <p class="hero-sublead">
-          A clear, modern homepage makes your business look credible — and helps visitors reach out.
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="#review-form" class="btn btn-primary btn-lg">
-            <span>Get a free homepage review</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-          </a>
-          <a href="#examples" class="btn btn-secondary btn-lg">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
-            <span>See examples</span>
-          </a>
+        <div class="row">
+          <div class="fd"><label for="f-web">Website address (if you have one)</label><div class="in"><input id="f-web" name="website" inputmode="url" autocomplete="url" placeholder="e.g. samsbakery.ca — or your Facebook page"><i class="tk"></i></div><p class="er">Please check the address, or leave it blank.</p></div>
+          <div class="fd"><label for="f-mail">Your email</label><div class="in"><input id="f-mail" type="email" name="email" autocomplete="email" placeholder="e.g. sam@email.com" required><i class="tk"></i></div><p class="er">Please check your email address so I can reply.</p></div>
         </div>
-
-        <p class="hero-micro">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Free personalized review • Zero obligation • Built for local businesses</span>
-        </p>
-
-        <div class="hero-trust-strip" role="list">
-          <div class="trust-pill" role="listitem">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <span>No confusing tech jargon</span>
-          </div>
-          <div class="trust-pill" role="listitem">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Simple, straightforward process</span>
-          </div>
-          <div class="trust-pill" role="listitem">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            <span>Built mobile-first &amp; fast</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Before & After Examples Section -->
-    <section class="section section-tinted" id="examples">
-      <div class="container">
-        <div class="section-header-split">
-          <div class="section-header-left">
-            <span class="section-eyebrow">BEFORE AND AFTER</span>
-            <h2 class="section-title">See what a rebuild looks like</h2>
-            <p class="section-desc">
-              Sample homepage rebuild demos showing how clearer hierarchy, stronger calls-to-action, and mobile-first polish make it easy for local visitors to contact you.
-            </p>
-          </div>
-          <div class="section-callout">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-            <span>Demo concepts — click any rebuilt preview to inspect it in full desktop &amp; mobile view.</span>
-          </div>
-        </div>
-
-        <div class="case-stack">
-          <!-- Case 1: Dental Clinic -->
-          <article class="case-card">
-            <div class="case-top">
-              <div>
-                <span class="case-category">HEALTHCARE &amp; DENTAL</span>
-                <h3 class="case-title">Dental clinic — demo</h3>
-                <p class="case-sub">Demo: Hamilton Dental Studio</p>
-              </div>
-              <div class="case-tags">
-                <span class="tag-pill">Clear appointment booking</span>
-                <span class="tag-pill">Tap-to-call header</span>
-                <span class="tag-pill">Clean layout</span>
-              </div>
-            </div>
-
-            <div class="comparison-grid">
-              <!-- Before -->
-              <div class="comp-panel comp-before">
-                <div class="comp-bar">
-                  <span class="status-badge badge-before">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    BEFORE (OUTDATED)
-                  </span>
-                  <span class="comp-meta">Typical old site</span>
-                </div>
-
-                <div class="wireframe-box">
-                  <div class="wf-header">
-                    <span class="wf-logo">HAMILTON DENTAL STUDIO</span>
-                    <span class="wf-nav">HOME | ABOUT | FORMS | STAFF | CONTACT</span>
-                  </div>
-                  <div class="wf-hero-empty">
-                    <span>Slow rotating slideshow — hard to read on phones</span>
-                  </div>
-                  <p class="wf-wall-text">
-                    Welcome to Hamilton Dental Studio. Our clinic offers general and family dentistry services. Please browse the menu above for patient forms or reach out during office hours.
-                  </p>
-                  <div class="wf-btn-old">CLICK HERE TO SUBMIT</div>
-                </div>
-
-                <ul class="issue-list">
-                  <li>Contact details buried and tiny on mobile screens</li>
-                  <li>No clear primary action to book an appointment</li>
-                  <li>Cluttered walls of text make the page hard to scan</li>
-                </ul>
-              </div>
-
-              <!-- After -->
-              <div class="comp-panel comp-after">
-                <div class="comp-bar">
-                  <span class="status-badge badge-after">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    AFTER (COOPIXEL REBUILD)
-                  </span>
-                  <button type="button" class="preview-trigger" data-demo="dental">
-                    <span>Inspect preview</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                  </button>
-                </div>
-
-                <div class="after-mockup mockup-dental" role="button" tabindex="0" data-demo="dental" aria-label="Open interactive preview for Hamilton Dental Studio demo">
-                  <div class="mini-nav">
-                    <div class="mini-brand">
-                      <span class="mini-logo-circle">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-3 7-7.5 7-12a5 5 0 0 0-7-4.5A5 5 0 0 0 5 10c0 4.5 3 9 7 12z"></path></svg>
-                      </span>
-                      <strong>Hamilton Dental Studio</strong>
-                    </div>
-                    <span class="mini-cta-pill">Call Clinic</span>
-                  </div>
-
-                  <div class="dental-hero">
-                    <div class="dental-hero-copy">
-                      <span class="mini-kicker">ACCEPTING NEW PATIENTS</span>
-                      <h4>Gentle dentistry you can trust.</h4>
-                      <p>Family, preventive, and emergency dental care in a calm local clinic.</p>
-                    </div>
-                    <span class="mini-btn-primary">Book Appointment</span>
-                  </div>
-
-                  <div class="dental-strip">
-                    <span><i class="dot-accent"></i> Emergency care</span>
-                    <span><i class="dot-accent"></i> Direct insurance billing</span>
-                    <span><i class="dot-accent"></i> Family &amp; preventive care</span>
-                  </div>
-                </div>
-
-                <p class="after-caption">
-                  Clear path to call or book right at the top — organized for quick reading on mobile and desktop.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Case 2: Restaurant -->
-          <article class="case-card">
-            <div class="case-top">
-              <div>
-                <span class="case-category">FOOD &amp; HOSPITALITY</span>
-                <h3 class="case-title">Restaurant — demo</h3>
-                <p class="case-sub">Demo: Dundurn Bistro &amp; Café</p>
-              </div>
-              <div class="case-tags">
-                <span class="tag-pill">One-tap menu &amp; booking</span>
-                <span class="tag-pill">Warm hero visual</span>
-                <span class="tag-pill">Hours upfront</span>
-              </div>
-            </div>
-
-            <div class="comparison-grid">
-              <!-- Before -->
-              <div class="comp-panel comp-before">
-                <div class="comp-bar">
-                  <span class="status-badge badge-before">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    BEFORE (OUTDATED)
-                  </span>
-                  <span class="comp-meta">Typical old site</span>
-                </div>
-
-                <div class="wireframe-box">
-                  <div class="wf-header">
-                    <span class="wf-logo">DUNDURN BISTRO &amp; CAFÉ</span>
-                  </div>
-                  <div class="wf-hero-empty wf-broken-img">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                    <span>Large downloadable PDF menu link</span>
-                  </div>
-                  <p class="wf-wall-text wf-small-note">Call for hours and table reservations.</p>
-                </div>
-
-                <ul class="issue-list">
-                  <li>Pinch-and-zoom PDF menu breaks on smartphones</li>
-                  <li>No reservation or menu button visible at the top</li>
-                  <li>Flat design hides the food, atmosphere, and hours</li>
-                </ul>
-              </div>
-
-              <!-- After -->
-              <div class="comp-panel comp-after">
-                <div class="comp-bar">
-                  <span class="status-badge badge-after">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    AFTER (COOPIXEL REBUILD)
-                  </span>
-                  <button type="button" class="preview-trigger" data-demo="restaurant">
-                    <span>Inspect preview</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                  </button>
-                </div>
-
-                <div class="after-mockup mockup-restaurant" role="button" tabindex="0" data-demo="restaurant" aria-label="Open interactive preview for Dundurn Bistro & Café demo">
-                  <div class="mini-nav">
-                    <div class="mini-status">
-                      <span class="status-dot-green"></span>
-                      <span>Dundurn Bistro &amp; Café</span>
-                    </div>
-                    <div class="mini-btn-group">
-                      <span class="mini-cta-pill">Book a Table</span>
-                      <span class="mini-btn-outline">View Menu</span>
-                    </div>
-                  </div>
-
-                  <div class="restaurant-banner">
-                    <img src="assets/restaurant-hero.jpg" alt="Warm bistro dining table at Dundurn Bistro & Café demo" class="restaurant-photo" loading="lazy" />
-                    <div class="restaurant-overlay">
-                      <h4>Fresh kitchen &amp; cozy atmosphere</h4>
-                      <span>Dundurn Bistro &amp; Café • Dine-in &amp; walk-ins welcome</span>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="after-caption">
-                  Warm photography paired with immediate table booking, clear hours, and a mobile-friendly menu.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Case 3: Optometry Clinic -->
-          <article class="case-card">
-            <div class="case-top">
-              <div>
-                <span class="case-category">OPTOMETRY &amp; EYE CARE</span>
-                <h3 class="case-title">Optometry clinic — demo</h3>
-                <p class="case-sub">Demo: Locke Street Eyecare</p>
-              </div>
-              <div class="case-tags">
-                <span class="tag-pill">Instant exam booking</span>
-                <span class="tag-pill">Scannable services</span>
-                <span class="tag-pill">Insurance clarity</span>
-              </div>
-            </div>
-
-            <div class="comparison-grid">
-              <!-- Before -->
-              <div class="comp-panel comp-before">
-                <div class="comp-bar">
-                  <span class="status-badge badge-before">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    BEFORE (OUTDATED)
-                  </span>
-                  <span class="comp-meta">Typical old site</span>
-                </div>
-
-                <div class="wireframe-box">
-                  <div class="wf-header">
-                    <span class="wf-logo">Locke Street Eyecare</span>
-                  </div>
-                  <p class="wf-wall-text">
-                    Our optometry practice provides full vision testing and optical dispensing for patients of all ages in the local community.
-                  </p>
-                  <div class="wf-hero-empty wf-compact">
-                    <span>Generic stock image — outdated layout</span>
-                  </div>
-                </div>
-
-                <ul class="issue-list">
-                  <li>Core eye care services hidden inside dense paragraphs</li>
-                  <li>Unclear whether direct insurance billing is offered</li>
-                  <li>No quick button to schedule an eye exam online</li>
-                </ul>
-              </div>
-
-              <!-- After -->
-              <div class="comp-panel comp-after">
-                <div class="comp-bar">
-                  <span class="status-badge badge-after">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    AFTER (COOPIXEL REBUILD)
-                  </span>
-                  <button type="button" class="preview-trigger" data-demo="optometry">
-                    <span>Inspect preview</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                  </button>
-                </div>
-
-                <div class="after-mockup mockup-optometry" role="button" tabindex="0" data-demo="optometry" aria-label="Open interactive preview for Locke Street Eyecare demo">
-                  <div class="opto-head">
-                    <div>
-                      <h4>Locke Street Eyecare</h4>
-                      <span class="opto-loc">Comprehensive Eye Care • New patients welcome</span>
-                    </div>
-                    <span class="mini-cta-pill">Book Eye Exam</span>
-                  </div>
-
-                  <div class="opto-tiles">
-                    <div class="opto-tile">
-                      <span class="opto-icon">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                      </span>
-                      <strong>Eye Exams</strong>
-                    </div>
-                    <div class="opto-tile">
-                      <span class="opto-icon">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-                      </span>
-                      <strong>Contact Lenses</strong>
-                    </div>
-                    <div class="opto-tile">
-                      <span class="opto-icon">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="4"></circle><circle cx="18" cy="15" r="4"></circle><path d="M14 15a2 2 0 0 0-4 0"></path><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"></path><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"></path></svg>
-                      </span>
-                      <strong>Optical Frames</strong>
-                    </div>
-                  </div>
-
-                  <div class="opto-footer-bar">
-                    <span>Direct billing for major insurance providers</span>
-                    <span class="opto-link">View coverage →</span>
-                  </div>
-                </div>
-
-                <p class="after-caption">
-                  Scannable services, immediate insurance clarity, and a prominent exam booking button right above the fold.
-                </p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- What You Get Section -->
-    <section class="section" id="what-you-get">
-      <div class="container">
-        <div class="section-header-center">
-          <span class="section-eyebrow">EVERYTHING INCLUDED</span>
-          <h2 class="section-title">What you get</h2>
-          <p class="section-desc">
-            Everything your local business website needs to look credible and make it easy for customers to reach you. No fluff, no jargon.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
-            </div>
-            <h3>Homepage redesign</h3>
-            <p>A sharp, modern layout tailored to your business so local customers trust you the moment they land.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            </div>
-            <h3>Mobile-friendly fix</h3>
-            <p>Designed to look clean and tap effortlessly on phones and tablets — where most local searches happen.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </div>
-            <h3>Clear call, book, contact buttons</h3>
-            <p>Unmistakable actions placed right where customers expect them so reaching out takes a single tap.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            </div>
-            <h3>Faster loading</h3>
-            <p>Clean, lightweight code that opens quickly instead of losing impatient visitors on cellular data.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            </div>
-            <h3>Clear words and service overview</h3>
-            <p>Plain-English headlines and service summaries that immediately explain what you do and why to choose you.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            </div>
-            <h3>Photos, layout &amp; Google Business Profile check</h3>
-            <p>Visual cleanup paired with a practical review of your Google Business Profile so local customers find you.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section class="section section-tinted" id="how-it-works">
-      <div class="container">
-        <div class="section-header-center">
-          <span class="section-eyebrow">THE SIMPLE PROCESS</span>
-          <h2 class="section-title">How it works</h2>
-          <p class="section-desc">
-            A simple, hands-off process designed for busy business owners who don't have time to wrestle with a website.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>Free homepage review</h3>
-            <p>We review your current site, spot what could be improved, and send back a clear, personalized breakdown.</p>
-            <div class="step-foot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Free &amp; zero obligation</span>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>We design your new homepage</h3>
-            <p>You see a clean, modern concept tailored specifically to your services, brand, and local customers before we build.</p>
-            <div class="step-foot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Reviewed &amp; approved by you first</span>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>Rebuild it and go live</h3>
-            <p>Once you are happy with the direction, we build, test across phones and desktops, connect your domain, and launch smoothly.</p>
-            <div class="step-foot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Handled launch &amp; full ownership</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="guarantee-bar">
-          <div class="guarantee-left">
-            <span class="guarantee-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-            </span>
-            <p>
-              <strong>No pressure:</strong> No pushy sales calls, no locked-in contracts — you only move forward if you genuinely like the direction.
-            </p>
-          </div>
-          <a href="#review-form" class="guarantee-link">Get a free review →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section section-soft" id="faq">
-      <div class="container">
-        <div class="section-header-center">
-          <span class="section-eyebrow">COMMON QUESTIONS</span>
-          <h2 class="section-title">Questions business owners ask</h2>
-          <p class="section-desc">
-            Clear, direct answers about working with <span data-config="brandName">Coopixel</span>. No fine print.
-          </p>
-        </div>
-
-        <div class="faq-list">
-          <article class="faq-item">
-            <div class="faq-q">
-              <span class="faq-badge" aria-hidden="true">?</span>
-              <h3>How long does it take?</h3>
-            </div>
-            <p class="faq-a">
-              Timelines depend on the size of your site and how quickly we finalize your text and photos. We agree on a clear schedule together before starting.
-            </p>
-          </article>
-
-          <article class="faq-item">
-            <div class="faq-q">
-              <span class="faq-badge" aria-hidden="true">?</span>
-              <h3>Do I own my website?</h3>
-            </div>
-            <p class="faq-a">
-              Yes. You own your domain, your files, and your content outright — no lock-in or agency buyouts.
-            </p>
-          </article>
-
-          <article class="faq-item">
-            <div class="faq-q">
-              <span class="faq-badge" aria-hidden="true">?</span>
-              <h3>What if I don't like the new design?</h3>
-            </div>
-            <p class="faq-a">
-              You see the redesigned homepage direction before anything goes live, and we refine it together until it accurately reflects your business and feels right.
-            </p>
-          </article>
-
-          <article class="faq-item">
-            <div class="faq-q">
-              <span class="faq-badge" aria-hidden="true">?</span>
-              <h3>How much does it cost?</h3>
-            </div>
-            <p class="faq-a">
-              Your initial homepage review is free. If you decide to move forward, we provide a clear quote based on what your business needs before any work begins.
-            </p>
-          </article>
-
-          <article class="faq-item">
-            <div class="faq-q">
-              <span class="faq-badge" aria-hidden="true">?</span>
-              <h3>Do you write the words and sort the photos?</h3>
-            </div>
-            <p class="faq-a">
-              Yes. We sharpen your headlines and service copy so customers immediately understand what you offer, and help organize and optimize your photos for fast loading.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="about-card">
-          <div class="about-profile">
-            <div class="portrait-box" role="img" aria-label="Photo of Cooper placeholder">
-              <span class="portrait-label">Photo of Cooper</span>
-            </div>
-            <div class="profile-meta">
-              <strong data-config="founder.name">Cooper Dennis</strong>
-              <span class="profile-role" data-config="founder.role">Sales &amp; Technical Representative at Lenscan Medical Inc.</span>
-              <span class="profile-loc" data-config="founder.location">Hamilton, Ontario</span>
-            </div>
-          </div>
-
-          <div class="about-copy">
-            <span class="section-eyebrow">ABOUT COOPER</span>
-            <h2 class="section-title about-title">Reliable craftsmanship for local business.</h2>
-            <p>
-              Hi, I'm <strong>Cooper Dennis</strong> — Sales &amp; Technical Representative at <strong>Lenscan Medical Inc.</strong>, based in <strong>Hamilton, Ontario</strong>.
-            </p>
-            <p>
-              Through <strong data-config="brandName">Coopixel</strong>, I help local clinics, restaurants, and independent businesses replace outdated websites with clean, fast homepages that make it easy for customers to get in touch.
-            </p>
-            <p>
-              You work directly with me from start to finish — straightforward communication, mobile-friendly design, and practical craftsmanship without agency bloat.
-            </p>
-
-            <div class="about-contact-row">
-              <a href="mailto:coopixel@outlook.com" data-config-href="contact.email" data-config="contact.email">coopixel@outlook.com</a>
-              <span class="sep">•</span>
-              <a href="tel:+12895563676" data-config-tel="contact.phoneHref" data-config="contact.phone">289-556-3676</a>
-            </div>
-
-            <div class="about-pills">
-              <span class="about-pill">✓ Direct 1-on-1 work</span>
-              <span class="about-pill">✓ Local business focus</span>
-              <span class="about-pill">✓ Fast, clean builds</span>
-              <span class="about-pill">✓ Based in Hamilton, Ontario</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA / Free Review Form -->
-    <section class="section section-cta" id="review-form">
-      <div class="container">
-        <div class="form-card">
-          <div class="form-head">
-            <span class="section-eyebrow">FREE HOMEPAGE REVIEW</span>
-            <h2 class="section-title">Want to see what your homepage could look like?</h2>
-            <p class="section-desc">
-              Send over your current website and Cooper will review your homepage and get back to you — completely free, no obligation.
-            </p>
-          </div>
-
-          <form id="homepage-review-form" class="review-form" novalidate>
-            <div class="field-group">
-              <label for="owner-name">Your Name</label>
-              <input type="text" id="owner-name" name="name" placeholder="Your full name" autocomplete="name" required />
-              <span class="field-error" aria-live="polite"></span>
-            </div>
-
-            <div class="field-group">
-              <label for="business-name">Business Name</label>
-              <input type="text" id="business-name" name="business" placeholder="Your business name" autocomplete="organization" required />
-              <span class="field-error" aria-live="polite"></span>
-            </div>
-
-            <div class="field-group">
-              <label for="website-url">Your Website Address</label>
-              <input type="text" id="website-url" name="website" placeholder="yourbusiness.com" inputmode="url" required />
-              <span class="field-error" aria-live="polite"></span>
-            </div>
-
-            <div class="field-group">
-              <label for="owner-email">Your Email <span class="label-hint">(where to send your review)</span></label>
-              <input type="email" id="owner-email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required />
-              <span class="field-error" aria-live="polite"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">
-              <span>Get a free homepage review</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </button>
-
-            <p class="form-privacy">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              <span>No spam or sales pressure — just a practical, honest homepage review.</span>
-            </p>
-          </form>
-
-          <!-- Success State -->
-          <div id="form-success" class="form-success" hidden>
-            <div class="success-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </div>
-            <h3>Thank you!</h3>
-            <p id="success-summary">Thank you! Cooper will review your homepage and get back to you.</p>
-            <div class="success-actions">
-              <a id="mailto-fallback" href="mailto:coopixel@outlook.com" class="btn btn-primary btn-sm">Open in email app →</a>
-              <button type="button" id="reset-form-btn" class="btn btn-secondary btn-sm">Submit another website</button>
-            </div>
-          </div>
-
-          <div class="direct-contact">
-            Prefer to reach out directly?
-            <a href="mailto:coopixel@outlook.com" data-config-href="contact.email" data-config="contact.email">coopixel@outlook.com</a>
-            <span class="sep">•</span>
-            <a href="tel:+12895563676" data-config-tel="contact.phoneHref" data-config="contact.phone">289-556-3676</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#top" class="brand footer-logo" aria-label="Coopixel Home">
-            <svg class="brand-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <rect x="0" y="0" width="18" height="18" rx="4" fill="#A855F7"></rect>
-              <rect x="22" y="0" width="18" height="18" rx="4" fill="#3B0764"></rect>
-              <rect x="0" y="22" width="18" height="18" rx="4" fill="#3B0764"></rect>
-              <rect x="22" y="22" width="18" height="18" rx="4" fill="#3B0764"></rect>
-            </svg>
-            <span class="brand-text">
-              <span class="brand-wordmark"><span class="word-coo">Coo</span><span class="word-pixel">pixel</span></span>
-              <span class="brand-tagline">WEBSITE REBUILDS • HAMILTON, ONTARIO</span>
-            </span>
-          </a>
-          <p data-config="tagline">Clear, fast homepage rebuilds for local businesses.</p>
-          <p class="footer-contact-line">
-            <a href="mailto:coopixel@outlook.com" data-config-href="contact.email" data-config="contact.email">coopixel@outlook.com</a>
-            <span>•</span>
-            <a href="tel:+12895563676" data-config-tel="contact.phoneHref" data-config="contact.phone">289-556-3676</a>
-          </p>
-        </div>
-
-        <nav class="footer-nav" aria-label="Footer Navigation">
-          <a href="#examples">Examples</a>
-          <a href="#what-you-get">What you get</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#about">About</a>
-        </nav>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="footer-year">2026</span> <span data-config="brandName">Coopixel</span>. All rights reserved.</span>
-        <span>Built for speed, clarity &amp; local trust.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Interactive Live Preview Modal -->
-  <div class="modal-backdrop" id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-toolbar">
-        <div>
-          <span class="modal-kicker">INTERACTIVE REBUILD DEMO</span>
-          <h3 id="modal-title" class="modal-title">Hamilton Dental Studio</h3>
-        </div>
-        <div class="modal-controls">
-          <div class="viewport-switch" role="group" aria-label="Preview viewport size">
-            <button type="button" class="vp-btn is-active" data-viewport="desktop">Desktop</button>
-            <button type="button" class="vp-btn" data-viewport="mobile">Mobile</button>
-          </div>
-          <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close preview">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="modal-stage">
-        <div class="browser-frame" id="browser-frame">
-          <div class="browser-chrome">
-            <span class="chrome-dots"><i></i><i></i><i></i></span>
-            <span class="chrome-url" id="modal-url">Demo preview — Hamilton Dental Studio</span>
-          </div>
-          <div class="browser-body" id="modal-body"></div>
-        </div>
+        <div class="fd"><label for="f-chg">What do you want changed?</label><div class="in"><textarea id="f-chg" name="changes" rows="4" placeholder="e.g. It looks old, the menu is hard to find, and it&rsquo;s hard to use on phones." required></textarea><i class="tk"></i></div><p class="er">Please tell me a little about what you&rsquo;d like changed.</p></div>
+        <div class="send"><button class="btn btn-o" type="submit">Send to Cooper<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button><span class="cnt" id="cnt" aria-live="polite">0 of 4 filled in</span></div><p class="priv">I only use your details to reply about your homepage.</p>
+        <p class="msg bad" id="msg" role="alert" hidden></p>
+      </form>
+      <div class="thx" id="thx" hidden tabindex="-1">
+        <div class="ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <h3>Thanks<span id="thn"></span>!</h3>
+        <p>I&rsquo;ve got your message, and I&rsquo;ll reply by email.</p>
+        <button type="button" class="b-alt" id="again">Send another</button>
       </div>
     </div>
   </div>
+</section>
+</main>
+<div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3 x"></i><i class="a3 y"></i><i class="a3 z"></i><i class="a4"></i></div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+<footer><div class="wrap"><span>© 2026 COOPixel · Hamilton, Ontario</span><span>coopixel@outlook.com · 289-556-3676</span><span>Businesses shown are demo examples, not real clients.</span></div></footer>
+<script src="config.js?v=20261206b"></script>
+<script src="app.js?v=20261206i"></script>
+<script type="module" src="logo3d.js?v=20261206d"></script>
 </body>
 </html>

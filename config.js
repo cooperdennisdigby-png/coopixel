@@ -2,11 +2,11 @@
  * Coopixel Site Configuration
  */
 window.COOPIXEL_CONFIG = {
-  brandName: "Coopixel",
+  brandName: "COOPixel",
   tagline: "Clear, fast homepage rebuilds for local businesses.",
   founder: {
     name: "Cooper Dennis",
-    role: "Sales & Technical Representative at Lenscan Medical Inc.",
+    role: "Founder, COOPixel",
     location: "Hamilton, Ontario",
   },
   contact: {
