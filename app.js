@@ -7,16 +7,29 @@ const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const IMG={dental:'assets/dental-hero.jpg',restaurant:'assets/restaurant-hero.jpg',optometry:'assets/optometry-hero.jpg'};
-const prog=el=>{const r=el.getBoundingClientRect(),h=r.height-innerHeight;return h>0?clamp(-r.top/h):0};
-window.CPX={clamp,seg,ease,prog,RM,FINE,introP:0};
+/* phones and tablets get a lighter version of the effects (same design, less work per frame) */
+const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
+if(LITE)document.documentElement.classList.add('lite');
+/* phones (under 900px, set in index.html): no 3D logo, no held scenes, no scroll-driven effects; the page scrolls normally */
+const PH=document.documentElement.classList.contains('ph');
+if(PH){document.body.classList.add('nogl');
+ /* a small box for the logo: the flat logo shows first, then the light 3D logo takes its place */
+ const fb=$('.fallback'),g=$('#gl'),w=document.createElement('div');w.className='glph';fb.before(w);w.append(g,fb)}
+/* scroll progress through a held scene. It is measured against the scene's own screen-high panel, not the
+   browser window, so phone address bars sliding in and out don't make the animation jump. */
+const stH=new Map();
+const stickOf=el=>{if(!stH.has(el)){const s=el.querySelector('.sticky');stH.set(el,s?s.offsetHeight:innerHeight)}return stH.get(el)};
+addEventListener('resize',()=>stH.clear());
+const prog=el=>{const r=el.getBoundingClientRect(),h=r.height-stickOf(el);return h>0?clamp(-r.top/h):0};
+window.CPX={clamp,seg,ease,prog,RM,FINE,LITE,PH,introP:0};
 
 /* ---- demo site content ---- */
 const BIZ={
- restaurant:{name:'Dundurn Bistro & Café',old:['DUNDURN BISTRO & CAFÉ','Home | Dinner_Menu_FINAL.pdf | Catering | Map | Contact','Welcome to Dundurn Bistro & Café. Click below to download our printable PDF menu or call for seating.','CLICK HERE for our menu (PDF, 4.2 MB)','<b>Hours:</b> please call<br><br><u>Email us</u> for catering','Best viewed at 800 x 600'],
+ restaurant:{name:'The Violet Fork Bistro',old:['THE VIOLET FORK BISTRO','Home | Dinner_Menu_FINAL.pdf | Catering | Map | Contact','Welcome to The Violet Fork Bistro. Click below to download our printable PDF menu or call for seating.','CLICK HERE for our menu (PDF, 4.2 MB)','<b>Hours:</b> please call<br><br><u>Email us</u> for catering','Best viewed at 800 x 600'],
   bg:'#181412',fg:'#FAF7F2',k:'#E3B079',btn:'#C98A4B',btnFg:'#181412',kick:'Wood-fired kitchen · Neighbourhood café',h:'Fresh plates, warm evenings, walk-ins welcome.',p:'Seasonal menu, local coffee and a table waiting for you.',b1:'Book a table',b2:'View menu',links:['Menu','Hours','Location'],strip:['Menu that works on phones','Hours and directions','Easy booking'],full:true},
- dental:{name:'Hamilton Dental Studio',old:['HAMILTON DENTAL STUDIO','Home | About Us | Services | Patient Forms | Contact','Welcome to Hamilton Dental Studio. Download printable PDF patient forms before calling during office hours.','CLICK HERE for patient forms','<b>New patients:</b> see forms page<br><br><u>Directions</u>','Site under construction'],
-  bg:'#FBFBF9',fg:'#14231F',k:'#2D7366',btn:'#1F4E46',btnFg:'#fff',kick:'Accepting new patients',h:'Gentle, modern dentistry in Hamilton.',p:'Calm family checkups, cleanings and emergency care with direct billing.',b1:'Book appointment',b2:'Call clinic',links:['Services','New patients','Insurance'],strip:['Emergency care','Direct insurance billing','Family dentistry']},
- optometry:{name:'Locke Street Eyecare',old:['LOCKE STREET EYECARE','Home | Doctors | Vision Care | Glasses | Map','Welcome to Locke Street Eyecare. Browse the menu above for general clinic and vision information.','CLICK HERE to learn more','<b>Exams:</b> call to book<br><br><u>Our doctors</u>','Best viewed in a desktop browser'],
+ dental:{name:'Smile Lane Dental',old:['SMILE LANE DENTAL','Home | About Us | Services | Patient Forms | Contact','Welcome to Smile Lane Dental. Download printable PDF patient forms before calling during office hours.','CLICK HERE for patient forms','<b>New patients:</b> see forms page<br><br><u>Directions</u>','Site under construction'],
+  bg:'#FBFBF9',fg:'#14231F',k:'#2D7366',btn:'#1F4E46',btnFg:'#fff',kick:'Accepting new patients',h:'Gentle, modern dentistry for the whole family.',p:'Calm family checkups, cleanings and emergency care with direct billing.',b1:'Book appointment',b2:'Call clinic',links:['Services','New patients','Insurance'],strip:['Emergency care','Direct insurance billing','Family dentistry']},
+ optometry:{name:'Purple Pine Eyecare',old:['PURPLE PINE EYECARE','Home | Doctors | Vision Care | Glasses | Map','Welcome to Purple Pine Eyecare. Browse the menu above for general clinic and vision information.','CLICK HERE to learn more','<b>Exams:</b> call to book<br><br><u>Our doctors</u>','Best viewed in a desktop browser'],
   bg:'#FAF8F4',fg:'#231F1D',k:'#7A5E42',btn:'#2C2623',btnFg:'#fff',kick:'Independent optometry',h:'Thorough eye exams and hand-picked eyewear.',p:'Vision care for all ages, contact lens fittings and direct insurance billing.',b1:'Book eye exam',b2:'Insurance info',links:['Eye exams','Contact lenses','Eyewear'],strip:['Eye exams','Contact lenses','Optical frames'],flip:true}
 };
 const ORDER=['dental','restaurant','optometry'];
@@ -51,10 +64,10 @@ const words=el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span>$
 const intro=$('#intro'),veil=$('#veil'),copy=$('#copy'),inside=$('#inside'),hint=$('#hint'),iws=$$('#inside .iw'),sq=$('#inside .sq'),isub=$('#inside .isub');
 let subIn=0;
 function introDom(p){
- const o=seg(p,0,.14);copy.style.opacity=1-o;copy.style.filter=o>0?`blur(${o*6}px)`:'';copy.style.translate=`${-o*60}px 0`;copy.style.visibility=o>=1?'hidden':'visible';
+ const o=seg(p,0,.14);copy.style.opacity=1-o;copy.style.filter=o>0&&!LITE?`blur(${o*6}px)`:'';copy.style.translate=`${-o*60}px 0`;copy.style.visibility=o>=1?'hidden':'visible';
  hint.style.opacity=1-seg(p,0,.04);hint.style.visibility=p>.04?'hidden':'';veil.style.opacity=1-o;
  /* the line builds word by word as you scroll, then the little square lands as its full stop */
- iws.forEach((w,i)=>{const k=ease(seg(p,.74+i*.014,.79+i*.014));w.style.opacity=k;w.style.transform=`translateY(${(1-k)*.45}em) rotateX(${(1-k)*-40}deg)`;w.style.filter=k<1?`blur(${(1-k)*8}px)`:''});
+ iws.forEach((w,i)=>{const k=ease(seg(p,.74+i*.014,.79+i*.014));w.style.opacity=k;w.style.transform=`translateY(${(1-k)*.45}em) rotateX(${(1-k)*-40}deg)`;w.style.filter=k<1&&!LITE?`blur(${(1-k)*8}px)`:''});
  const d=seg(p,.84,.875),pop=d<=0?0:1+Math.sin(d*Math.PI)*.45*(1-d);sq.style.transform=`scale(${d<=0?0:Math.min(1,d*1.6)*pop}) rotate(${(1-d)*-90}deg)`;
  subIn=ease(seg(p,.86,.9));
  document.getElementById('wash').style.opacity=seg(p,.7,.78);
@@ -62,8 +75,9 @@ function introDom(p){
 
 /* ---- bridge: the line rides up as the rebuild scene rises, and a stream of little
    squares pours from its full stop down onto the old website ---- */
-document.body.appendChild(inside);
-const PZC=['#3B0764','#7C3AED','#A855F7','#C084FC','#4C1D95','#A855F7','#7C3AED','#C084FC','#3B0764','#A855F7','#7C3AED','#4C1D95','#C084FC','#A855F7'];
+/* on phones the line simply sits in the page, between the homepage and the rebuild scene */
+if(PH)intro.after(inside);else document.body.appendChild(inside);
+const PZC=PH?[]:['#3B0764','#7C3AED','#A855F7','#C084FC','#4C1D95','#A855F7','#7C3AED','#C084FC','#3B0764','#A855F7','#7C3AED','#4C1D95','#C084FC','#A855F7'];
 const pzs=PZC.map((c,i)=>{const e=document.createElement('i');e.className='pz';e.style.background=i===0?'linear-gradient(145deg,#C084FC,#A855F7 55%,#7E22CE)':c;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e});
 function bridge(ip,hp){
  const sr=scene.getBoundingClientRect(),g=clamp(1-sr.top/innerHeight);
@@ -108,7 +122,7 @@ const rig=$('#rig'),desk=$('#desk'),phone=$('#phone'),scan=$('#scan'),newS=$('#n
 let lastCap=-2;
 function hero(p){
  const t0=ease(seg(p,0,.14)),t3=ease(seg(p,.72,.88));
- rig.style.transform=`translate(-50%,-50%) translateY(${18*(1-t0)}vh) rotateX(${28*(1-t0)}deg) scale(${.78+.22*t0})`;
+ if(!PH)rig.style.transform=`translate(-50%,-50%) translateY(${18*(1-t0)}vh) rotateX(${28*(1-t0)}deg) scale(${.78+.22*t0})`;
  rig.style.opacity=.75+.25*seg(p,0,.08);
  desk.style.transform=`translateX(${-7*t3}%) rotateY(${11*t3}deg) scale(${1-.08*t3})`;
  phone.style.opacity=seg(p,.72,.8);
@@ -187,6 +201,23 @@ function steps(q){const n=cards.length,stride=n>1?cards[1].offsetLeft-cards[0].o
  const X=-k*stride;track.style.transform=`translateX(${X}px)`;rail.style.transform=`scaleX(${k/(n-1)})`;
  cards.forEach((c,j)=>{const d=j-k,ad=Math.min(Math.abs(d),2);
   c.style.transform=`translateX(${-Math.sign(d)*ad*ad*18}px) rotateY(${-clamp(d,-1.5,1.5)*22}deg) translateZ(${-ad*120}px) scale(${1-ad*.06})`;c.style.opacity=1-Math.min(1,ad)*.5;c.classList.toggle('on',ad<.5)})}
+/* clicking a card gently glides the page to the spot where that card rests in the middle */
+{let gl=0;const goCard=j=>{const n=cards.length,h=how.offsetHeight-stickOf(how);if(h<=0)return;
+  const q=(j/(n-1)+.04)/1.08,top=how.getBoundingClientRect().top+scrollY,to=top+clamp(q)*h,from=scrollY,dist=to-from;
+  if(Math.abs(dist)<2)return;cancelAnimationFrame(gl);
+  if(RM){scrollTo({top:to,behavior:'instant'});return}
+  const dur=Math.min(1100,Math.max(600,Math.abs(dist)*.6)),t0=performance.now();
+  const stop=()=>{cancelAnimationFrame(gl);removeEventListener('wheel',stop);removeEventListener('touchstart',stop)};
+  addEventListener('wheel',stop,{passive:true});addEventListener('touchstart',stop,{passive:true});
+  const tick=t=>{const u=clamp((t-t0)/dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;scrollTo({top:from+dist*e,behavior:'instant'});if(u<1)gl=requestAnimationFrame(tick);else stop()};
+  gl=requestAnimationFrame(tick)};
+ /* the side cards are tilted back in 3D, so a click can land on the track behind them: find the card under the pointer by its box */
+ const under=e=>cards.findIndex(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+ if(!PH)track.addEventListener('click',e=>{const j=under(e);if(j>=0&&!cards[j].classList.contains('on'))goCard(j)});
+ if(FINE){track.addEventListener('mousemove',e=>{const j=under(e);cards.forEach((c,k)=>c.classList.toggle('hov',k===j&&!c.classList.contains('on')));track.style.cursor=j>=0&&!cards[j].classList.contains('on')?'pointer':''});
+  track.addEventListener('mouseleave',()=>{cards.forEach(c=>c.classList.remove('hov'));track.style.cursor=''})}
+ if(!PH)cards.forEach((c,j)=>{c.tabIndex=0;
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goCard(j)}})})}
 
 /* ---- questions unfold, about fills in, form swings in ---- */
 /* questions: tabs; the chosen answer fades into the panel */
@@ -213,22 +244,40 @@ function lower(){
 
 /* ---- one loop: follows the scroll, never moves the page ---- */
 const nav=$('#nav'),bar=$('#bar'),scene=$('#scene');let ip=0,hp=0,sp=0,ep=0,forceIP=null;
-const sm=(c,t)=>{const k=RM?1:.14,n=c+(t-c)*k;return Math.abs(t-n)<.0004?t:n};
+/* on phones the easing toward the finger is a bit quicker, so scenes keep up with touch scrolling */
+const sm=(c,t)=>{const k=RM?1:LITE?.24:.14,n=c+(t-c)*k;return Math.abs(t-n)<.0004?t:n};
+/* each part is only redrawn when something it depends on has changed, so nothing is repainted while the page sits still */
+let lY=NaN,lW=NaN,lI=NaN,lH=NaN,lS=NaN;
 function loop(){
- const H=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${H>0?scrollY/H:0})`;
- nav.classList.toggle('solid',scrollY>20);
- ip=forceIP!==null?forceIP:sm(ip,prog(intro));window.CPX.introP=ip;introDom(ip);
+ const y=scrollY,w=innerWidth+innerHeight,moved=y!==lY||w!==lW;
+ if(moved){const H=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${H>0?y/H:0})`;nav.classList.toggle('solid',y>20)}
+ /* phones: only the thin progress bar and the menu background follow the scroll */
+ if(PH){lY=y;lW=w;requestAnimationFrame(loop);return}
+ ip=forceIP!==null?forceIP:sm(ip,prog(intro));window.CPX.introP=ip;
  hp=sm(hp,prog(scene));sp=sm(sp,prog(how));
- hero(hp);bridge(ip,hp);steps(sp);lower();
+ if(ip!==lI||moved)introDom(ip);
+ if(hp!==lH||moved)hero(hp);
+ if(ip!==lI||hp!==lH||moved)bridge(ip,hp);
+ if(sp!==lS||moved)steps(sp);
+ if(moved)lower();
+ lY=y;lW=w;lI=ip;lH=hp;lS=sp;
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+/* phones: the restaurant rebuild plays once by itself when it comes into view (it is not tied to scrolling) */
+if(PH){hero(0);let go=false;
+ new IntersectionObserver((es,ob)=>es.forEach(e=>{if(!e.isIntersecting||go)return;go=true;ob.disconnect();
+  if(RM){hero(1);return}
+  const t0=performance.now(),D=9000,run=t=>{const p=Math.min(1,(t-t0)/D);hero(p);if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}),{threshold:.45}).observe(scene)}
 
 /* scroll cue: tapping it glides you into the journey; it gives a little hop when people click around
    the home screen instead of scrolling, and every few seconds if nobody has scrolled yet */
 /* bottom glow picker + style 4 follows the scroll */
 {document.body.dataset.aura='4';
  const a4=$('.aura .a4'),aura=$('.aura');let lastY=scrollY,boost=0;
- const tick=()=>{if(document.body.dataset.aura==='4'){const H=document.documentElement.scrollHeight-innerHeight,k=H>0?scrollY/H:0;
+ /* the glow only redraws while the page is moving; on phones it stays a still, light glow */
+ let tY=NaN;
+ const tick=()=>{if(scrollY===tY&&boost<.002){requestAnimationFrame(tick);return}tY=scrollY;
+  if(document.body.dataset.aura==='4'&&!LITE){const H=document.documentElement.scrollHeight-innerHeight,k=H>0?scrollY/H:0;
    const v=Math.min(1,Math.abs(scrollY-lastY)/40);boost+=(v-boost)*.08;lastY=scrollY;
    a4.style.setProperty('--ah',(268+22*k).toFixed(1));a4.style.setProperty('--ab',(1+.9*boost).toFixed(3))}
   {const q=document.getElementById('about').getBoundingClientRect().top,o=Math.min(1,Math.max(0,(q-innerHeight*.15)/(innerHeight*.7)));aura.style.opacity=o.toFixed(3)}

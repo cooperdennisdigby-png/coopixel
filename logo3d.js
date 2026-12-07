@@ -2,15 +2,17 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const {clamp,seg,ease,RM,FINE}=window.CPX;
-const stick=document.getElementById('introStick'),canvas=document.getElementById('gl');
+const {clamp,seg,ease,RM,FINE,LITE,PH}=window.CPX;
+/* phones: the 3D logo is drawn in a small box around the logo only (.glph, made in app.js), not the whole screen */
+const stick=PH?document.querySelector('.glph'):document.getElementById('introStick'),canvas=document.getElementById('gl');
 const LAV=new THREE.Color('#FAF5FF');
 
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.75:2));
+/* phones draw at a slightly lower sharpness and skip shadows, which keeps the 3D smooth */
+renderer.setPixelRatio(Math.min(devicePixelRatio,PH?2:LITE?1.35:2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=!LITE;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),.04).texture;
@@ -55,9 +57,9 @@ const nearPx=new THREE.InstancedMesh(new RoundedBoxGeometry(1,1,1,3,.2),nMat,NN)
 /* floating pixels: glossy little cubes drifting at different depths behind the logo */
 const PX=[];const rnd=(a,b)=>a+Math.random()*(b-a);
 const layer=(n,z0,z1,s0,s1,spread,kind)=>{for(let i=0;i<n;i++)PX.push({x:kind===2?rnd(-2,spread):rnd(-spread,spread),y:rnd(-9,9),z:rnd(z0,z1),s:rnd(s0,s1),rx:rnd(0,6),ry:rnd(0,6),vr:rnd(.08,.22)*(Math.random()<.5?-1:1),vy:rnd(.05,.16),ph:rnd(0,6.3),ox:0,oy:0,kind,tw:rnd(0,30)})};
-layer(52,-22,-9,.12,.3,24,0);   /* far: tiny and pale, soft in the haze */
-layer(20,-8,-3.5,.22,.42,15,1);  /* middle: glossy lavender */
-layer(7,-7,-3,.2,.36,13,2);      /* a few accents in the logo's purples */
+layer(PH?0:LITE?18:52,-22,-9,.12,.3,24,0);   /* far: tiny and pale, soft in the haze (none on phones) */
+layer(PH?0:LITE?9:20,-8,-3.5,.22,.42,15,1);  /* middle: glossy lavender */
+layer(PH?0:LITE?4:7,-7,-3,.2,.36,13,2);     /* a few accents in the logo's purples */
 const PN=PX.length;
 const pGeo=new RoundedBoxGeometry(1,1,1,4,.2);
 const pMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.26,metalness:0,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:.9,emissive:new THREE.Color('#EADCFF'),emissiveIntensity:.22,transparent:true,opacity:0});
@@ -65,7 +67,7 @@ const pix=new THREE.InstancedMesh(pGeo,pMat,PN);pix.instanceMatrix.setUsage(THRE
 const PC=[new THREE.Color('#E2D0FC'),new THREE.Color('#C7A4F6'),null],ACC=[new THREE.Color('#7C3AED'),new THREE.Color('#4C1D95'),new THREE.Color('#A855F7')];
 const pBase=PX.map((d,i)=>d.kind===2?ACC[i%3].clone():PC[d.kind].clone());
 const lilac=new THREE.Color('#B58AF7'),tmpC=new THREE.Color();
-pBase.forEach((c,i)=>pix.setColorAt(i,c));scene.add(pix);
+pBase.forEach((c,i)=>pix.setColorAt(i,c));pix.visible=PN>0;scene.add(pix);
 let pIn=0,homeSeen=0;
 const dummy=new THREE.Object3D();
 
@@ -81,9 +83,10 @@ canvas.addEventListener('click',()=>{if(hover){hover.userData.spinT+=Math.PI*2;}
 /* layout per screen shape */
 let W=1,H=1,camZ=13,baseX=0,baseY=0,baseS=1;
 function resize(){W=stick.clientWidth;H=stick.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
+ if(PH){camZ=8.3;camera.updateProjectionMatrix();baseX=0;baseY=0;baseS=1;return}
  const a=W/H;camZ=a<.8?17:a<1.15?15:13;camera.updateProjectionMatrix();
  const halfH=Math.tan(THREE.MathUtils.degToRad(16))*camZ,halfW=halfH*a;
- if(a>=1.15){baseX=halfW*.42;baseY=0;baseS=1}else{baseX=0;baseY=halfH*(a<.6?.47:.3);baseS=a<.8?.78:.85}}
+ if(a>=1.15){baseX=halfW*.42;baseY=0;baseS=1}else{baseX=0;baseY=halfH*(a<.6?.47:a<.8?.5:.3);baseS=a<.6?.78:a<.8?.6:.85}}
 new ResizeObserver(resize).observe(stick);resize();
 
 const clock=new THREE.Clock();let t=0,p=0;
@@ -181,9 +184,12 @@ function frame(){
   tmpC.copy(pBase[i]);if(d.kind!==2)tmpC.lerp(lilac,Math.min(1,tw*.9+(idle?0:near*.5)));
   pix.setColorAt(i,tmpC);
  }
- pix.instanceMatrix.needsUpdate=true;pix.instanceColor.needsUpdate=true;
- canvas.style.opacity=1-seg(p,.76,.84);
- renderer.render(scene,camera);
+ if(PN){pix.instanceMatrix.needsUpdate=true;pix.instanceColor.needsUpdate=true}
+ /* once the logo has faded out there is nothing to draw */
+ const cop=1-seg(p,.76,.84);canvas.style.opacity=cop;
+ if(cop>0)renderer.render(scene,camera);
 }
 window.CPX.gl=true;
 frame();
+/* phones: swap the flat logo for the 3D one once it has drawn */
+if(PH)stick.classList.add('on');
