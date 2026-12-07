@@ -213,10 +213,10 @@ function steps(q){const n=cards.length,stride=n>1?cards[1].offsetLeft-cards[0].o
   gl=requestAnimationFrame(tick)};
  /* the side cards are tilted back in 3D, so a click can land on the track behind them: find the card under the pointer by its box */
  const under=e=>cards.findIndex(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
- if(!PH)track.addEventListener('click',e=>{const j=under(e);if(j>=0&&!cards[j].classList.contains('on'))goCard(j)});
+ track.addEventListener('click',e=>{const j=under(e);if(j>=0&&!cards[j].classList.contains('on'))goCard(j)});
  if(FINE){track.addEventListener('mousemove',e=>{const j=under(e);cards.forEach((c,k)=>c.classList.toggle('hov',k===j&&!c.classList.contains('on')));track.style.cursor=j>=0&&!cards[j].classList.contains('on')?'pointer':''});
   track.addEventListener('mouseleave',()=>{cards.forEach(c=>c.classList.remove('hov'));track.style.cursor=''})}
- if(!PH)cards.forEach((c,j)=>{c.tabIndex=0;
+ cards.forEach((c,j)=>{c.tabIndex=0;
   c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goCard(j)}})})}
 
 /* ---- questions unfold, about fills in, form swings in ---- */
@@ -251,8 +251,8 @@ let lY=NaN,lW=NaN,lI=NaN,lH=NaN,lS=NaN;
 function loop(){
  const y=scrollY,w=innerWidth+innerHeight,moved=y!==lY||w!==lW;
  if(moved){const H=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${H>0?y/H:0})`;nav.classList.toggle('solid',y>20)}
- /* phones: only the thin progress bar and the menu background follow the scroll */
- if(PH){lY=y;lW=w;requestAnimationFrame(loop);return}
+ /* phones: only the progress bar, the menu background and the How it works slide follow the scroll */
+ if(PH){sp=sm(sp,prog(how));if(sp!==lS||moved)steps(sp);lY=y;lW=w;lS=sp;requestAnimationFrame(loop);return}
  ip=forceIP!==null?forceIP:sm(ip,prog(intro));window.CPX.introP=ip;
  hp=sm(hp,prog(scene));sp=sm(sp,prog(how));
  if(ip!==lI||moved)introDom(ip);

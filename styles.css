@@ -481,8 +481,8 @@ footer a{text-decoration:none}
 .card:focus-visible{outline:3px solid #9333EA;outline-offset:4px}
 
 /* ===== Phones (under 900px, html.ph): normal scrolling, no held scenes, flat logo ===== */
-.ph .intro,.ph .scene,.ph .how{height:auto}
-.ph .sticky{position:relative;height:auto;overflow:visible}
+.ph .intro,.ph .scene{height:auto}
+.ph .intro .sticky,.ph .scene .sticky{position:relative;height:auto;overflow:visible}
 .ph .veil,.ph .wash,.ph .pz{display:none}
 .ph h1 .w{filter:none}
 /* homepage: flat logo above the text, all in one screen */
@@ -498,12 +498,6 @@ footer a{text-decoration:none}
 .ph .scene .sticky{padding:36px 0 44px;overflow:hidden}
 .ph .rig{position:relative;left:auto;top:auto;width:88vw;margin:0 auto;transform:none;will-change:auto}
 .ph .caps{position:relative;bottom:auto;height:118px;margin-top:40px}
-/* how it works: the steps stacked, one under the other */
-.ph .how .sticky{display:block;padding:72px 0 64px;perspective:none}
-.ph .how .head{margin-bottom:28px}
-.ph .track{display:grid;gap:18px;width:auto;padding:0 6vw;justify-items:center;transform:none!important}
-.ph .card{width:min(400px,100%);transform:none!important;opacity:1!important;will-change:auto}
-.ph .rail{display:none}
 
 /* phones: the light 3D logo sits in a small box; the flat logo shows until it is ready */
 .ph .glph{position:relative;height:170px;margin:0 0 14px}
