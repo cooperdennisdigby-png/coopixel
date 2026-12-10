@@ -77,8 +77,8 @@ function introDom(p){
    squares pours from its full stop down onto the old website ---- */
 /* on phones the line simply sits in the page, between the homepage and the rebuild scene */
 if(PH)intro.after(inside);else document.body.appendChild(inside);
-const PZC=PH?[]:['#3B0764','#7C3AED','#A855F7','#C084FC','#4C1D95','#A855F7','#7C3AED','#C084FC','#3B0764','#A855F7','#7C3AED','#4C1D95','#C084FC','#A855F7'];
-const pzs=PZC.map((c,i)=>{const e=document.createElement('i');e.className='pz';e.style.background=i===0?'linear-gradient(145deg,#C084FC,#A855F7 55%,#7E22CE)':c;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e});
+const PZC=PH?[]:['#EEE7D8','#7FC3CF','#7FC3CF','#A8D6DD','#DCD3C0','#7FC3CF','#7FC3CF','#A8D6DD','#EEE7D8','#7FC3CF','#7FC3CF','#DCD3C0','#A8D6DD','#7FC3CF'];
+const pzs=PZC.map((c,i)=>{const e=document.createElement('i');e.className='pz';e.style.background=i===0?'linear-gradient(145deg,#A8D6DD,#7FC3CF 55%,#6BB5C2)':c;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e});
 function bridge(ip,hp){
  const sr=scene.getBoundingClientRect(),g=clamp(1-sr.top/innerHeight);
  const up=ease(g),lift=ease(seg(hp,0,.12));
@@ -92,7 +92,7 @@ function bridge(ip,hp){
   const sw=ease(seg(g,.04,.18)),gone=g>.2&&g<.9,back=seg(g,.9,.97);
   if(gone){sq.style.opacity=0}
   else if(g>=.9){sq.style.opacity=1;const pb=1+Math.sin(back*Math.PI)*.5;sq.style.transform=`scale(${back*pb})`}
-  else{sq.style.opacity=1;sq.style.transform=`scale(${1+sw*.8}) rotate(${Math.sin(sw*Math.PI*3)*12*sw}deg)`;sq.style.boxShadow=`0 0 0 ${sw*.12}em rgba(168,85,247,${.25*sw}),0 .08em .16em -.04em rgba(126,34,206,.55)`}
+  else{sq.style.opacity=1;sq.style.transform=`scale(${1+sw*.8}) rotate(${Math.sin(sw*Math.PI*3)*12*sw}deg)`;sq.style.boxShadow=`0 0 0 ${sw*.12}em rgba(31,111,134,${.25*sw}),0 .08em .16em -.04em rgba(25,99,122,.55)`}
  }else{sq.style.opacity=1;sq.style.boxShadow=''}
  const ar=sq.getBoundingClientRect(),br=desk.getBoundingClientRect(),n=pzs.length;
  const sIn=1-.32*up-.08*lift,ps=parseFloat(getComputedStyle(sq.parentElement).fontSize)*.2*sIn;
@@ -279,7 +279,7 @@ if(PH){hero(0);let go=false;
  const tick=()=>{if(scrollY===tY&&boost<.002){requestAnimationFrame(tick);return}tY=scrollY;
   if(document.body.dataset.aura==='4'&&!LITE){const H=document.documentElement.scrollHeight-innerHeight,k=H>0?scrollY/H:0;
    const v=Math.min(1,Math.abs(scrollY-lastY)/40);boost+=(v-boost)*.08;lastY=scrollY;
-   a4.style.setProperty('--ah',(268+22*k).toFixed(1));a4.style.setProperty('--ab',(1+.9*boost).toFixed(3))}
+   a4.style.setProperty('--ah',(188+12*k).toFixed(1));a4.style.setProperty('--ab',(1+.9*boost).toFixed(3))}
   {const q=document.getElementById('about').getBoundingClientRect().top,o=Math.min(1,Math.max(0,(q-innerHeight*.15)/(innerHeight*.7)));aura.style.opacity=o.toFixed(3)}
   requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 {const cue=$('#hint');document.body.dataset.cue='4';

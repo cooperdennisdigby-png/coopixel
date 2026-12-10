@@ -1,0 +1,82 @@
+/* LOGO MENU: preview cards for the squares of the 3D logo (see logomenu.js) */
+#lm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s}
+#lm.vis{opacity:1}
+.lm-card{position:fixed;left:0;top:0;pointer-events:none;text-decoration:none;color:#0E4152;background:#EEE7D8;border-radius:18px;box-shadow:0 0 0 1px rgba(14,65,82,.08),0 30px 60px -24px rgba(4,20,26,.75),0 10px 24px -12px rgba(4,20,26,.5);opacity:0;transform:scale(.25);transition:opacity .22s,transform .34s cubic-bezier(.2,.9,.25,1.15)}
+.lm-card.on{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+.lm-card b{display:block;font:800 17px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+.lm-card small{display:block;font:500 13px/1.35 Inter,sans-serif;color:#2F6679;margin-top:2px}
+.lm-card .ar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0E4152;color:#EEE7D8;flex:none;transition:transform .25s}
+.lm-card .ar svg{width:14px;height:14px}
+.lm-card:hover .ar{transform:translateX(3px)}
+
+/* preview card */
+.lm-card{width:300px;padding:16px 16px 14px}
+.lm-top{margin-bottom:12px}
+.lm-prev{background:#F6F1E7;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 1px rgba(14,65,82,.08)}
+.lm-go{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font:700 14px Inter,sans-serif;color:#0E4152}
+.lm-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lm-thumbs figure{margin:0}
+.lm-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px}
+.lm-thumbs figcaption{font:600 11px Inter,sans-serif;color:#2F6679;margin-top:4px;text-align:center}
+.lm-steps,.lm-ticks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font:600 13px/1.3 Inter,sans-serif}
+.lm-steps li,.lm-ticks li{display:flex;align-items:center;gap:9px}
+.lm-steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#0E4152;color:#EEE7D8;font:800 12px "Plus Jakarta Sans",sans-serif}
+.lm-ticks i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F6F86;color:#EEE7D8;font:800 11px Inter,sans-serif;font-style:normal}
+.lm-me{display:flex;align-items:center;gap:12px}
+.lm-me img{width:62px;height:62px;border-radius:14px;object-fit:cover}
+.lm-me b{font-size:15px}
+.lm-me span{display:block;font:500 12.5px/1.35 Inter,sans-serif;color:#2F6679;margin-top:3px}
+.lm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lm-chips span{padding:6px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #DCD3C0;font:600 12px Inter,sans-serif}
+.lm-big b{font-size:19px}
+.lm-big span{display:block;font:500 13px/1.4 Inter,sans-serif;color:#2F6679;margin-top:4px}
+.lm-form{display:grid;gap:7px}
+.lm-form i{display:block;height:22px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #DCD3C0}
+.lm-form i.w{height:40px}
+.lm-form span{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#0E4152;color:#EEE7D8;font:700 12.5px Inter,sans-serif}
+.lm-form span svg{width:12px;height:12px}
+.lm-ba{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.lm-ba>div{aspect-ratio:4/3;border-radius:7px;overflow:hidden}
+.lm-ba .old{background:#d9d4c7;padding:8px;display:grid;gap:5px;align-content:start;filter:saturate(.4)}
+.lm-ba .old i{display:block;height:7px;border-radius:2px;background:#a7a092}
+.lm-ba .old i:nth-child(2){width:70%}.lm-ba .old i:nth-child(3){width:45%}
+.lm-ba .new img{width:100%;height:100%;object-fit:cover;display:block}
+.lm-ba>span{color:#1F6F86}.lm-ba>span svg{width:18px;height:18px;display:block}
+
+/* hint under the headline */
+.lm-hint{display:flex;align-items:center;gap:10px;margin:18px 0 0;font:600 14px Inter,sans-serif;color:#7FC3CF}
+.lm-hint .sq{display:grid;grid-template-columns:repeat(2,7px);gap:2px}
+.lm-hint .sq i{width:7px;height:7px;border-radius:2px;background:#7FC3CF;animation:lmPing 2.4s infinite}
+.lm-hint .sq i:nth-child(2){animation-delay:.3s}.lm-hint .sq i:nth-child(3){animation-delay:.6s}
+@keyframes lmPing{0%,60%,100%{opacity:.35}30%{opacity:1}}
+
+/* fade used when jumping to a part of the site */
+.lm-cur{position:fixed;inset:0;z-index:200;background:#0E4152;opacity:0;pointer-events:none;transition:opacity .26s}
+.lm-cur.on{opacity:1}
+
+/* notch pointing at the square */
+.lm-card:before{content:"";position:absolute;width:16px;height:16px;background:#EEE7D8;border-radius:3px;transform:rotate(45deg);pointer-events:none}
+.lm-card[data-side="l"]:before{right:-7px;top:calc(var(--ny) - 8px)}
+.lm-card[data-side="r"]:before{left:-7px;top:calc(var(--ny) - 8px)}
+.lm-card[data-side="t"]:before{bottom:-7px;left:calc(var(--nx) - 8px)}
+.lm-card[data-side="b"]:before{top:-7px;left:calc(var(--nx) - 8px)}
+.lm-card .lm-go{padding:8px 8px 8px 14px;margin:12px -4px -2px;border-radius:12px;background:#0E4152;color:#EEE7D8}
+.lm-card .lm-go .ar{background:#EEE7D8;color:#0E4152}
+
+/* top-middle / bottom-middle cards, shorter versions when space is tight */
+.lm-slim{display:none}
+.lm-card.cmp .lm-prev,.lm-card.mini .lm-prev{display:none}
+.lm-card.cmp .lm-slim{display:block;background:#F6F1E7;border-radius:10px;padding:8px 10px;box-shadow:inset 0 0 0 1px rgba(14,65,82,.08)}
+.lm-card.cmp,.lm-card.mini{padding:12px 14px 12px}
+.lm-card.cmp .lm-top,.lm-card.mini .lm-top{margin-bottom:8px}
+.lm-card.cmp .lm-go,.lm-card.mini .lm-go{margin-top:8px;padding:6px 6px 6px 12px}
+.lm-card.cmp .lm-go .ar,.lm-card.mini .lm-go .ar{width:26px;height:26px}
+.lm-row{display:flex;flex-wrap:wrap;gap:6px 12px;font:600 12.5px/1.3 Inter,sans-serif;color:#0E4152}
+.lm-row span{display:inline-flex;align-items:center;gap:5px}
+.lm-row b{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#0E4152;color:#EEE7D8;font:800 10.5px "Plus Jakarta Sans",sans-serif}
+.lm-card.mini{display:flex;align-items:center;gap:14px;width:auto!important;max-width:420px}
+.lm-card.mini .lm-top{margin:0}
+.lm-card.mini .lm-go{margin:0;flex:none;gap:8px}
+
+/* phones: card fits the screen width */
+@media(max-width:899px),(hover:none){.lm-card{width:min(300px,calc(100vw - 24px))}.lm-hint{font-size:13px;margin-top:12px}}

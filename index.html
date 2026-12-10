@@ -9,11 +9,12 @@
 <meta property="og:site_name" content="COOPixel">
 <meta property="og:title" content="COOPixel | Homepage rebuilds for Hamilton small businesses">
 <meta property="og:description" content="Cooper Dennis rebuilds tired small-business homepages into fast, clear pages that work on every phone. Hamilton, Ontario.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%233B0764'%3E%3Crect x='2' y='2' width='17' height='17' rx='3'/%3E%3Crect x='21' y='2' width='17' height='17' rx='3'/%3E%3Crect x='40' y='2' width='17' height='17' rx='3'/%3E%3Crect x='2' y='21' width='17' height='17' rx='3'/%3E%3Crect x='2' y='40' width='17' height='17' rx='3'/%3E%3Crect x='21' y='40' width='17' height='17' rx='3'/%3E%3Crect x='40' y='40' width='17' height='17' rx='3'/%3E%3C/g%3E%3Crect x='44' y='25' width='10' height='10' rx='2' fill='%23A855F7'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%230E4152'%3E%3Crect x='2' y='2' width='17' height='17' rx='3'/%3E%3Crect x='21' y='2' width='17' height='17' rx='3'/%3E%3Crect x='40' y='2' width='17' height='17' rx='3'/%3E%3Crect x='2' y='21' width='17' height='17' rx='3'/%3E%3Crect x='2' y='40' width='17' height='17' rx='3'/%3E%3Crect x='21' y='40' width='17' height='17' rx='3'/%3E%3Crect x='40' y='40' width='17' height='17' rx='3'/%3E%3C/g%3E%3Crect x='44' y='25' width='10' height='10' rx='2' fill='%237FC3CF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207h">
+<link rel="stylesheet" href="styles.css?v=20261210a">
+<link rel="stylesheet" href="logomenu.css?v=20261210a">
 <script>/* phones (under 900px wide): no 3D logo and no held scenes */if(innerWidth<900)document.documentElement.classList.add('ph')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -21,7 +22,7 @@
 <div class="bar" id="bar"></div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Coopixel home">
-    <svg width="32" height="32" viewBox="0 0 60 60" aria-hidden="true"><g fill="#3B0764"><rect x="2" y="2" width="17" height="17" rx="3"/><rect x="21" y="2" width="17" height="17" rx="3"/><rect x="40" y="2" width="17" height="17" rx="3"/><rect x="2" y="21" width="17" height="17" rx="3"/><rect x="2" y="40" width="17" height="17" rx="3"/><rect x="21" y="40" width="17" height="17" rx="3"/><rect x="40" y="40" width="17" height="17" rx="3"/></g><rect x="44" y="25" width="10" height="10" rx="2" fill="#A855F7"/></svg>
+    <svg width="32" height="32" viewBox="0 0 60 60" aria-hidden="true"><g fill="#EEE7D8"><rect x="2" y="2" width="17" height="17" rx="3"/><rect x="21" y="2" width="17" height="17" rx="3"/><rect x="40" y="2" width="17" height="17" rx="3"/><rect x="2" y="21" width="17" height="17" rx="3"/><rect x="2" y="40" width="17" height="17" rx="3"/><rect x="21" y="40" width="17" height="17" rx="3"/><rect x="40" y="40" width="17" height="17" rx="3"/></g><rect x="44" y="25" width="10" height="10" rx="2" fill="#7FC3CF"/></svg>
     COOPixel</a>
   <nav class="links" aria-label="Sections"><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#about">About</a><a href="#questions">Questions</a></nav>
   <a class="btn btn-o" href="#contact">Start a rebuild<span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
@@ -33,7 +34,7 @@
   <div class="sticky" id="introStick">
     <canvas id="gl" aria-label="The Coopixel logo in 3D with small pixels floating behind it. Move your mouse to play with it; click a square to spin it."></canvas>
     <div class="veil" id="veil"></div>
-    <svg class="fallback" viewBox="0 0 60 60" aria-hidden="true"><g fill="#3B0764"><rect x="2" y="2" width="17" height="17" rx="4"/><rect x="21" y="2" width="17" height="17" rx="4"/><rect x="40" y="2" width="17" height="17" rx="4"/><rect x="2" y="21" width="17" height="17" rx="4"/><rect x="2" y="40" width="17" height="17" rx="4"/><rect x="21" y="40" width="17" height="17" rx="4"/><rect x="40" y="40" width="17" height="17" rx="4"/></g><rect x="44" y="25" width="10" height="10" rx="3" fill="#A855F7"/></svg>
+    <svg class="fallback" viewBox="0 0 60 60" aria-hidden="true"><g fill="#EEE7D8"><rect x="2" y="2" width="17" height="17" rx="4"/><rect x="21" y="2" width="17" height="17" rx="4"/><rect x="40" y="2" width="17" height="17" rx="4"/><rect x="2" y="21" width="17" height="17" rx="4"/><rect x="2" y="40" width="17" height="17" rx="4"/><rect x="21" y="40" width="17" height="17" rx="4"/><rect x="40" y="40" width="17" height="17" rx="4"/></g><rect x="44" y="25" width="10" height="10" rx="3" fill="#7FC3CF"/></svg>
     <div class="copy" id="copy">
       <p class="hlbl fade" style="animation-delay:.05s">COOPixel · Hamilton, Ontario</p>
       <h1 aria-label="First impressions start on your homepage."><span class="w" style="animation-delay:0.1s">First</span> <span class="w" style="animation-delay:0.17s">impressions</span> <span class="w" style="animation-delay:0.24s">start</span> <em><span class="w" style="animation-delay:0.34s">on</span> <span class="w" style="animation-delay:0.4s">your</span> <span class="w" style="animation-delay:0.46s">homepage.</span></em></h1>
@@ -159,9 +160,10 @@
 
 <footer><div class="wrap"><span>© 2026 COOPixel · Hamilton, Ontario</span><span>coopixel@outlook.com · 289-556-3676</span><span>Businesses shown are demo examples, not real clients.</span></div></footer>
 <script src="config.js?v=20261206b"></script>
-<script src="app.js?v=20261207h"></script>
+<script src="app.js?v=20261210a"></script>
+<script src="logomenu.js?v=20261210a"></script>
 <!-- the 3D logo: on phones a light version loads after the page is ready (the flat logo shows until then) -->
-<script type="module">const L=()=>import('./logo3d.js?v=20261207f');
+<script type="module">const L=()=>import('./logo3d.js?v=20261210a');
 if(!document.documentElement.classList.contains('ph'))L();
 else if(document.readyState==='complete')setTimeout(L,200);else addEventListener('load',()=>setTimeout(L,200))</script>
 </body>
